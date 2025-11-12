@@ -1,34 +1,34 @@
 import './App.css';
-import { useState, useEffect } from 'react';
-import Timer from './components/Timer/Timer';
+import Post from './components/Post/Post';
+import { useState } from "react";
 
-function App() {
-  const [age, setAge] = useState(0);
-  const [submittedAge, setSubmittedAge] = useState(3); // ברירת מחדל
 
 
 
-  const onAgeChange = (e) => setAge(e.target.value);
+function App() {
 
-  const onSubmitForm = (e) => {
-    e.preventDefault();
-    setSubmittedAge(Number(age));
-  };
+  const [search, setSearch] = useState("");
+  const [inputValue, setInputValue] = useState(""); // מה שהמשתמש מקליד
+
+  // כאשר המשתמש מקליד בשדה
+  function handleChange(e) {
+    setSearch(e.target.value);
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault(); // כדי למנוע ריענון דף
+    setInputValue(search);
+  }
 
   return (
     <div className="App">
-      <Timer number={submittedAge} />
-
-      <form onSubmit={onSubmitForm} className="timer-form">
-        <input
-          type="number"
-          placeholder="הכנס מספר שניות"
-          value={age}
-          onChange={onAgeChange}
-          className="timer-input"
-        />
-        <button type="submit" className="timer-button">שלח והפעל</button>
+      <form onSubmit={handleSubmit}>
+        <div>
+          <input type="text" placeholder="חיפוש פוסטים..." name='input' value={search} onChange={handleChange} />
+        </div>
+        <button className='submit' type="submit">חפש</button>
       </form>
+      <Post query={inputValue} />
     </div>
   );
 }
