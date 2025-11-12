@@ -1,25 +1,28 @@
+import { useState } from 'react';
 
-import {useState,useEffect} from 'react';
+export default function Counter() {
 
-let timer =0;
-
-function Counter(props) {
-const [count, setCount] = useState(0);
-useEffect(()=>{
-    console.log( `${++timer}`);
-},[count]);
-
-const onClickButton = () => {
-    setCount(prev=>prev + 1);
+    const [counter, setCounter] = useState(0);
+    function add() {
+        setCounter(counter => counter + 1);
+    }
+    function minus() {
+        if (counter > 0) {
+            setCounter(counter => counter - 1);
+        }
+    }
+    return (
+        <div>
+            <button onClick={add}>+</button>
+            <div>{counter}</div>
+            <button onClick={minus}>-</button>
+        </div>
+    );
 }
 
-  return (
-    <div className="Counter">
-        <button onClick={onClickButton}>{props.buttonText}</button>
-        <span>{count}</span>
-        <button>Stop</button>       
-    </div>
-  );
-}
 
-export default Counter;
+
+
+
+
+
